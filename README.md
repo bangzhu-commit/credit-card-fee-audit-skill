@@ -33,7 +33,7 @@
 | WorkBuddy、千问办公 QwenWork | 在技能管理页导入公开技能。两者打包方法有差异，见[分产品步骤](INSTALL.md)。 |
 | Gemini CLI、Antigravity、Kimi Code CLI、GitHub Copilot | [查安装目录和调用方法](INSTALL.md)，不支持时用粘贴版。 |
 
-以上原生入口依据官方文档整理；Codex 已在独立临时工作区实际读取 Skill 并通过一组虚构账单回归，其他平台逐项实测状态见 [验证记录](tests/README.md)，未声称全部平台均实测。核心技能仅含 Markdown，使用时不需要 Python、插件或第三方依赖。使用本地客户端也可能由云端模型处理，**云端只给手工脱敏的最少文字**。
+以上原生入口依据官方文档整理；Codex 已在独立临时工作区实际读取 Skill 并通过虚构账单回归；Claude Code 的粘贴版也已通过同题回归。其他平台逐项实测状态见 [验证记录](tests/README.md)，未声称全部平台均实测。核心技能仅含 Markdown，使用时不需要 Python、插件或第三方依赖。使用本地客户端也可能由云端模型处理，**云端只给手工脱敏的最少文字**。
 
 ## 换成自己的资料
 
