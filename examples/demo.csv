@@ -1,0 +1,13 @@
+entry,issuer,account,period,posted,currency,kind,amount,ref
+E1,A,C1,2030-01,2030-01-08,CNY,annual,60.00,
+E1,A,C1,2030-01,2030-01-08,CNY,annual,60.00,
+E2,A,C1,2030-03,2030-03-05,CNY,reversal,20.00,E1
+E3,A,C1,2030-01,2030-01-10,USD,interest,1.52,
+E4,A,C1,2030-03,2030-03-04,USD,reversal,1.52,E3
+E5,A,L1,2030-01,2030-01-09,CNY,installment,8.40,
+E6,A,C1,2030-03,,CNY,promise,40.00,
+E7,A,C1,2030-01,2030-01-15,CNY,purchase_refund,40.00,
+E8,A,C1,2030-01,,CNY,example,99.00,
+E9,A,C1,2030-01,,CNY,summary,60.00,
+E10,A,L1,2030-01,2030-01-09,CNY,principal,200.00,
+E11,A,C1,2030-03,,CNY,pending,40.00,

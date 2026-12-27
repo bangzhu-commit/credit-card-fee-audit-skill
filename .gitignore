@@ -1,0 +1,23 @@
+# 只允许公开交付物。新增文件需同时更新发布检查。
+*
+!/.gitignore
+!/README.md
+!/INSTALL.md
+!/PASTE-PROMPT.md
+!/credit-card-fee-audit/
+!/credit-card-fee-audit/SKILL.md
+!/credit-card-fee-audit/references/
+!/credit-card-fee-audit/references/banks.md
+!/credit-card-fee-audit/references/data.md
+!/credit-card-fee-audit/references/requests.md
+!/examples/
+!/examples/demo.csv
+!/examples/conflict.csv
+!/tools/
+!/tools/audit.py
+!/tests/
+!/tests/README.md
+!/tests/test_audit.py
+!/tests/check_release.py
+!/LICENSE
+!/credit-card-fee-audit/LICENSE
