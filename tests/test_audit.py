@@ -176,6 +176,17 @@ class Validation(unittest.TestCase):
 
 
 class ReleaseSafety(unittest.TestCase):
+    def test_draft_safeguards(self):
+        prompt = (ROOT / "PASTE-PROMPT.md").read_text(encoding="utf-8")
+        template = (ROOT / release.SKILL / "references/requests.md").read_text(encoding="utf-8")
+        release.inspect_drafts(prompt, template)
+        for term in ("旧卡尾号", "办理日期", "不填入邮件", "本次逐封明确要求保存",
+                     "草稿读写权限", "不覆盖", "回读", "不定时发送"):
+            with self.subTest(term=term), self.assertRaises(release.CheckFailed):
+                release.inspect_drafts(prompt.replace(term, ""), template.replace(term, ""))
+        with self.assertRaises(release.CheckFailed):
+            release.inspect_drafts(prompt, template.replace("> **发送前", "> 正文\n> **发送前"))
+
     def test_rejects_synthetic_private_markers(self):
         for marker in (
             "7" * 16, "1" + "3" * 10, "cvv" + "=" + "0" * 3,

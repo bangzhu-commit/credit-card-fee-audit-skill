@@ -106,6 +106,27 @@ def inspect_python(name, text):
                                  "write_bytes", "unlink", "remove"}, "存在未审核操作")
 
 
+def inspect_drafts(prompt, requests):
+    email, divider, qq = prompt.partition("## 邮件草稿")[2].partition("## QQ 邮箱草稿")
+    template = requests.partition("### 邮件 ·")[2].partition("## 如何记录结果")[0]
+    require(divider and (divider + qq).strip() in template, "QQ 邮箱草稿步骤缺失或不一致")
+    intro, quote, fields = email.partition("> ")
+    require(intro.strip() in template and quote and fields.startswith("**发送前由本人补填**"),
+            "邮件占位区或安全说明缺失")
+    body = template.partition("**主题**")[2].partition("\n")[2].lstrip()
+    require(body.partition("\n>\n")[0] == quote + fields.strip(), "邮件开头占位区不一致")
+    for section, terms in (
+        (intro, ("每家银行单独", "不索取", "不要回传给 AI", "独立核实", "最少必要")),
+        (fields, ("持卡人姓名", "账期", "涉费当时卡尾号", "旧卡尾号", "无卡尾号的分期",
+                  "办理日期", "总期数", "账单邮箱", "预留手机号", "官方安全渠道", "不填入邮件")),
+        (qq, ("默认只生成脱敏草稿", "本人", "粘贴", "草稿箱", "本次逐封明确要求保存",
+              "草稿读写权限", "只读授权不能写入", "查重", "不覆盖", "按草稿标识回读", "不重试",
+              "不发送", "不定时发送")),
+    ):
+        for term in terms:
+            require(term in section, f"邮件草稿关键项缺失：{term}")
+
+
 def inspect_docs(content):
     skill = content[f"{SKILL}/SKILL.md"]
     prompt = content["PASTE-PROMPT.md"]
@@ -124,6 +145,7 @@ def inspect_docs(content):
                  "不混币", "净额", "全额冲回", "候选复核", "已申请", "已受理", "已承诺",
                  "实际到账", "已拒绝", "结果不明", "待核实"):
         require(term in prompt, f"提示词关键项缺失：{term}")
+    inspect_drafts(prompt, content[f"{SKILL}/references/requests.md"])
     banks = content[f"{SKILL}/references/banks.md"]
     for term in ("招商银行", "广发银行", "交通银行", "中信银行", "中国银行", "工商银行",
                  "建设银行", "农业银行", "浦发银行", "平安银行", "兴业银行", "民生银行",
